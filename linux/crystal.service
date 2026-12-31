@@ -1,0 +1,12 @@
+[Unit]
+Description=Crystal download engine
+
+[Service]
+ExecStart=/opt/crystal/crystal-host --serve
+Restart=on-failure
+RestartSec=5
+# Running downloads are separate workers and survive a restart of the server
+KillMode=process
+
+[Install]
+WantedBy=default.target

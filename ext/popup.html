@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كريستال</title>
+<link rel="stylesheet" href="crystal.css">
+<style>
+  body { width: 380px; font-size: 13px; }
+  header { display: flex; align-items: center; gap: 9px; padding: 10px 14px; } header img { width: 26px; } header h1 { flex: 1; margin: 0; font-size: 16px; }
+  main { padding: 0 12px 14px; display: grid; gap: 10px; }
+  .now { padding: 12px; } .now h2 { margin: 0 0 8px; font-size: 14px; line-height: 1.5; max-height: 3em; overflow: hidden; } #formats { max-height: 214px; overflow: auto; }
+  h3 { display: flex; justify-content: space-between; margin: 4px 2px 0; font-size: 13px; } h3 button { border: 0; background: none; padding: 0; color: var(--aqua); font-weight: 400; }
+  #jobs { display: grid; gap: 6px; } .job { padding: 8px 10px; } .job .th { width: 56px; } .toggles { padding: 10px 12px; display: grid; gap: 10px; }
+  .det { display: flex; gap: 8px; align-items: center; } .det + .det { margin-top: 4px; } .det span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
+  #notice { text-align: center; font-size: 12px; color: var(--muted); }
+  #others { max-height: 130px; overflow: auto; } #status:empty { display: none; }
+</style>
+</head>
+<body>
+<header><img src="icons/icon48.png" alt=""><h1>كريستال</h1><button class="btn" id="dash" type="button">لوحة التحكم</button></header>
+<main>
+  <div id="status" class="err" role="status"></div>
+  <section class="now pane"><h2 id="title" dir="auto"></h2><div id="formats"></div></section>
+  <section id="othersBox" hidden><h3>مقاطع أخرى في الصفحة</h3><div id="others"></div></section>
+  <h3><span>آخر التحميلات</span></h3>
+  <div id="jobs"></div>
+  <section class="toggles pane">
+    <label class="sw"><span>أزرار التحميل داخل الصفحات</span><input type="checkbox" id="pageButtons"></label>
+    <label class="sw" id="siteRow"><span id="siteLabel"></span><input type="checkbox" id="siteOn"></label>
+  </section>
+  <div id="notice"></div>
+</main>
+<script src="common.js"></script><script src="jobs.js"></script><script src="popup.js"></script>
+</body>
+</html>

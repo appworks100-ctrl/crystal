@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Crystal
+Name[ar]=كريستال
+Comment=Video and audio downloader
+Comment[ar]=تحميل الفيديو والصوت
+Exec=/opt/crystal/crystal-host --open
+Icon=crystal
+Terminal=false
+Categories=Network;AudioVideo;

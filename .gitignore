@@ -1,0 +1,6 @@
+out/
+__pycache__/
+test/site/*.mp4
+test/site/*.mp3
+test/site/*.ts
+test/site/*.m3u8

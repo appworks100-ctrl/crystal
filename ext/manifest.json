@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "كريستال - تحميل الفيديو والصوت",
+  "version": "3.1.0",
+  "description": "زر تحميل بجانب كل فيديو أو صوت في الصفحة، مع اختيار الجودة ولوحة تحكم كاملة.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyaKHuoREA9EFW8/dP9jVDjYK3TT/0zRG9qMRnTbuCFpk1Iou59laMsBiXmyrggrsl36pz0VXZIZwv+0dDfGELPmmIiudNuNukeGk0zMeS7+BHMFvkeTeqqxsZQlcqLb9nKB73ZJuo4ebTtTtmefLs9Bz/Kz3txkkZDBp7ZA7stetgWBQZyBpzMOk3rxytUvltchxrIkDuj1Dbrg8EAejGhcOi2wVH3vR2bO7O1MoGHFMic2oBRhrSe5Cu9jA3MW8Tp37MawmRra/FCyq+oPWKb3Wh3je/fLWhCw1RvXpWDDEUt8ZF5GQE/2h3WDXLyUs3nGwu6ZuGgvgV4nXprjfPwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage",
+    "webRequest",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "كريستال",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "dashboard.html",
+  "short_name": "كريستال",
+  "minimum_chrome_version": "116",
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ]
+}

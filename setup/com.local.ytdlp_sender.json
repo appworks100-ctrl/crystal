@@ -1,0 +1,7 @@
+{
+  "name": "com.local.ytdlp_sender",
+  "description": "Crystal download engine",
+  "path": "crystal-host.exe",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://gacbebpmeafknlcaebliddllddpillfm/"]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>تفعيل كريستال</title>
+<link rel="icon" href="extension/icons/icon32.png"><link rel="stylesheet" href="extension/crystal.css">
+<style>
+  .bg { position: fixed; inset: 0; z-index: -1; background: url(extension/crystals.svg) left bottom / min(820px, 80vw) auto no-repeat; opacity: .5; }
+  main { max-width: 860px; margin: 0 auto; padding: 34px 20px 60px; } header { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; } header img { width: 60px; } h1 { margin: 0; font-size: 28px; line-height: 1.3; } header p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; } li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr 300px; gap: 16px; align-items: center; padding: 18px 20px; }
+  li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 48px; font-size: 19px; font-weight: 700; color: #04222e; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(115deg, #fff 0 14%, #b4f3ff 14% 44%, #e8fdff 44% 56%, #7fe2f6 56%); }
+  h2 { margin: 0 0 4px; font-size: 18px; } li p { margin: 0 0 10px; color: var(--muted); } li p:last-child { margin: 0; } .copy { display: flex; gap: 8px; } code { flex: 1; min-width: 0; direction: ltr; text-align: left; padding: 8px 12px; font: 13px/1.6 Consolas, monospace; background: var(--field); border-radius: var(--cut-s); overflow-wrap: anywhere; user-select: all; }
+  .pic { direction: ltr; width: 100%; height: auto; } .pic text { font: 12px "Segoe UI", sans-serif; fill: #333; } .foot { margin-top: 22px; padding: 16px 20px; } .foot p { margin: 0; }
+  @media (max-width: 760px) { li { grid-template-columns: 44px 1fr; } .pic { grid-column: 1 / -1; max-width: 320px; } .copy { flex-direction: column; } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main>
+  <header><img src="extension/icons/icon128.png" alt=""><div><h1>تم التثبيت. بقي تفعيل الإضافة</h1><p>ثلاث خطوات، مرة واحدة فقط. يشترط المتصفح أن تفعّلها بنفسك.</p></div></header>
+  <ol>
+    <li class="pane"><div><h2>افتح صفحة الإضافات</h2><p>انسخ العنوان، والصقه في شريط العنوان في تبويب جديد، ثم اضغط Enter.</p><div class="copy"><code id="addr"></code><button class="btn pri" data-copy="addr">نسخ</button></div></div>
+      <svg class="pic" viewBox="0 0 300 90"><rect width="300" height="90" rx="8" fill="#fff"/><rect width="300" height="28" rx="8" fill="#dfe6ea"/><rect x="10" y="6" width="96" height="22" rx="6" fill="#fff"/><rect x="42" y="38" width="246" height="26" rx="13" fill="#eef3f5" stroke="#08a0c8" stroke-width="2"/><text x="56" y="55" id="addrPic"></text></svg></li>
+    <li class="pane"><div><h2>شغّل «وضع مطوّر البرامج»</h2><p>المفتاح في أعلى الصفحة، واسمه بالإنجليزية Developer mode. إن كان مفعّلاً فانتقل للخطوة التالية.</p></div>
+      <svg class="pic" viewBox="0 0 300 90"><rect width="300" height="90" rx="8" fill="#fff"/><text x="16" y="38" style="font-size:14px">Extensions</text><text x="150" y="38">Developer mode</text><rect x="244" y="24" width="38" height="20" rx="10" fill="#0b7fd0"/><circle cx="272" cy="34" r="7" fill="#fff"/><rect x="238" y="18" width="50" height="32" rx="8" fill="none" stroke="#08a0c8" stroke-width="2.5"/><rect x="16" y="62" width="268" height="1" fill="#ddd"/></svg></li>
+    <li class="pane"><div><h2>حمّل مجلد الإضافة</h2><p>انسخ المسار، ثم اضغط «تحميل إضافة غير مضغوطة» (Load unpacked)، والصقه في خانة اسم المجلد، ثم اضغط «اختيار مجلد».</p><div class="copy"><code id="path"></code><button class="btn pri" data-copy="path">نسخ</button></div></div>
+      <svg class="pic" viewBox="0 0 300 110"><rect width="300" height="110" rx="8" fill="#fff"/><rect x="14" y="12" width="104" height="26" rx="13" fill="#e8f7fc" stroke="#08a0c8" stroke-width="2.5"/><text x="26" y="29">Load unpacked</text><rect x="14" y="50" width="272" height="50" rx="6" fill="#f1f4f6"/><text x="22" y="79">Folder:</text><rect x="66" y="63" width="120" height="24" fill="#fff" stroke="#08a0c8" stroke-width="2"/><text x="72" y="79">...\extension</text><rect x="194" y="63" width="84" height="24" rx="4" fill="#0b7fd0"/><text x="203" y="79" style="fill:#fff">Select Folder</text></svg></li>
+  </ol>
+  <p class="foot pane"><b>تنويه للمستخدمين: استخدمه فيما ينفعك و المحتوى الحلال فقط.</b></p>
+  <div class="foot pane"><p><b>كيف تعرف أنها عملت؟</b> تُفتح لوحة تحكم كريستال تلقائياً، ويظهر زر «تحميل» بجانب أي فيديو أو صوت. اترك وضع المطوّر مفعّلاً حتى تبقى الإضافة عاملة.</p></div>
+</main>
+<script>
+  const edge = /Edg\//.test(navigator.userAgent), $ = (i) => document.getElementById(i);
+  const addr = edge ? "edge://extensions" : "chrome://extensions";
+  $("addr").textContent = $("addrPic").textContent = addr;
+  let p = decodeURIComponent(location.pathname).replace(/\/[^/]*$/, "/extension");
+  if (/^\/[A-Za-z]:/.test(p)) p = p.slice(1).replace(/\//g, "\\");
+  $("path").textContent = p;
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+    const n = $(b.dataset.copy);
+    try { await navigator.clipboard.writeText(n.textContent); } catch { getSelection().selectAllChildren(n); document.execCommand("copy"); }
+    b.textContent = "تم النسخ"; setTimeout(() => (b.textContent = "نسخ"), 2500);
+  }));
+</script>
+</body>
+</html>
