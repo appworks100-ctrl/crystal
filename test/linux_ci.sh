@@ -9,7 +9,7 @@ test -s /usr/share/doc/crystal/licenses/deno-LICENSE.md
 /opt/crystal/bin/yt-dlp --version; /opt/crystal/bin/deno --version; /opt/crystal/bin/ffmpeg -version | head -1
 test/media.sh /opt/crystal/bin/ffmpeg
 /opt/crystal/crystal-host --serve > /tmp/engine.log 2>&1 &
-ENGINE=$!; trap 'kill $ENGINE' EXIT
+ENGINE=$!; trap 'kill $ENGINE 2>/dev/null || true' EXIT
 for i in $(seq 40); do curl -sf http://127.0.0.1:47653/alive && break; sleep 0.5; done
 KEY=$(python3 -c 'import hmac,hashlib,os;t=open(os.path.expanduser("~/.local/share/crystal/token"),"rb").read();print(hmac.new(t,b"start",hashlib.sha256).hexdigest())')
 curl -sf -o /tmp/ext.zip "http://127.0.0.1:47653/extension.zip?k=$KEY"
