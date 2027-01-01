@@ -12,7 +12,7 @@ def files(): return sorted(str(f.relative_to(dl)) for f in dl.rglob('*') if f.is
 try:
   with sync_playwright() as pw:
     # accept_downloads must stay unmanaged so that chrome.downloads writes where a real browser would
-    c=pw.chromium.launch_persistent_context(str(prof),executable_path='/usr/bin/google-chrome',headless=False,ignore_default_args=['--disable-extensions'],args=[f'--load-extension={T}',f'--disable-extensions-except={T}','--no-sandbox','--no-proxy-server'],viewport={'width':1100,'height':900}); c.set_default_timeout(15000)
+    c=pw.chromium.launch_persistent_context(str(prof),executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),headless=False,ignore_default_args=['--disable-extensions'],args=[f'--load-extension={T}',f'--disable-extensions-except={T}','--no-sandbox','--no-proxy-server'],viewport={'width':1100,'height':900}); c.set_default_timeout(15000)
     for _ in range(40):
       if any('dashboard' in x.url for x in c.pages): break
       c.pages[0].wait_for_timeout(250)
@@ -21,6 +21,14 @@ try:
     print('sys:',dash.evaluate("document.querySelector('#sys').innerText").split('\n')); print('notice:',dash.inner_text('#notice'))
     sw=c.service_workers[0]; sw.on('console',lambda m:print('SW',m.text))
     pg=c.new_page(); pg.goto('http://127.0.0.1:8099/'); pg.wait_for_timeout(2500); print('buttons:',pg.locator('.gem').count())
+    pg.screenshot(path=shots/'button.png')
+    # the picker with the most qualities makes the most useful screenshot
+    best=0
+    for i in range(pg.locator('.gem').count()):
+      pg.locator('.gem').nth(i).click(); pg.locator('.row').first.wait_for(); n=pg.locator('.row').count()
+      if n>best: best=n; pg.screenshot(path=shots/'picker.png')
+      pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    print('most rows:',best)
     pg.locator('.gem').nth(0).click(); pg.locator('.row').first.wait_for(); print('panel:',pg.locator('.panel').inner_text().split('\n'))
     pg.locator('.row').first.click()
     if os.environ.get('DEBUG'): pg.wait_for_timeout(7000); print(sw.evaluate("Promise.all([chrome.storage.session.get(['moves','jobs','jobsError']),chrome.downloads.search({})]).then(x=>JSON.stringify(x))"),pg.locator('.panel').inner_text())

@@ -14,6 +14,7 @@ m=json.load(open(sys.argv[1])); m["permissions"]=[p for p in m["permissions"] if
 json.dump(m,open(sys.argv[1],"w"),ensure_ascii=False,indent=2)
 P
 cp $DL/yt-dlp $DL/deno $DL/ff/bin/ffmpeg $DL/ff/bin/ffprobe $A/bin/; chmod 755 $A/bin/* $A/crystal-host
+cp -r $DL/licenses $R/usr/share/doc/crystal/licenses
 cp linux/crystal.desktop $R/usr/share/applications/; cp linux/crystal.service $R/usr/lib/systemd/user/
 cp ext/icons/icon128.png $R/usr/share/icons/hicolor/128x128/apps/crystal.png
 cp setup/LICENSES.txt $R/usr/share/doc/crystal/; cp $DL/ff/LICENSE.txt $R/usr/share/doc/crystal/FFMPEG-LICENSE.txt
@@ -27,7 +28,7 @@ Depends: libc6 (>= 2.28)
 Recommends: xdg-utils
 Section: net
 Priority: optional
-Homepage: https://github.com/appworks100-ctrl/crystal
+Homepage: https://github.com/appworks100-ctrl/crystal-video-downloader-chrome-extension
 Description: Crystal video and audio downloader for Chromebooks
  Local download engine for the Crystal Chrome extension.
  Bundles yt-dlp, FFmpeg and Deno.

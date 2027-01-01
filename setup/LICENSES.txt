@@ -7,3 +7,5 @@ Crystal bundles these programs unmodified. Each keeps its own license.
            Source: https://git.ffmpeg.org/ffmpeg.git, at the commit printed by "ffmpeg -version".
 - Deno     https://github.com/denoland/deno
            MIT, Copyright 2018-2026 the Deno authors.
+
+Full license texts and exact versions are in the "licenses" folder next to this file.
